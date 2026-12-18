@@ -18,14 +18,15 @@ jobs:
           - os: macos-latest
     runs-on: '${{ matrix.os }}'
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
+      - uses: github/gh-actions-lock@verify/v0.5.1
       - name: Setup JDK
-        uses: actions/setup-java@v6
+        uses: actions/setup-java@v6.3.0
         with:
           distribution: zulu
           java-version: 17
           cache: sbt
-      - uses: sbt/setup-sbt@v1
+      - uses: sbt/setup-sbt@v1.6.1
       - name: Validate
         run: sbt -v "+validate"
 
@@ -102,14 +103,14 @@ jobs:
       - validate
     runs-on: '${{ matrix.os }}'
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: Setup JDK
-        uses: actions/setup-java@v6
+        uses: actions/setup-java@v6.3.0
         with:
           distribution: '${{ matrix.distribution }}'
           java-version: '${{ matrix.java }}'
           cache: sbt
-      - uses: sbt/setup-sbt@v1
+      - uses: sbt/setup-sbt@v1.6.1
       - name: Scripted test
         run: sbt -v '${{ matrix.command }}'
 
@@ -120,21 +121,21 @@ jobs:
     needs:
       - validate
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - name: Download Zulu 8
         run: |
           # the standard zulu dist doesn't include javafx
           download_url="https://cdn.azul.com/zulu/bin/zulu8.98.0.111-ca-fx-jdk8.0.512-linux_x64.tar.gz"
           wget -O $RUNNER_TEMP/java_package.tar.gz $download_url
       - name: Setup Azul JDK with JavaFX
-        uses: actions/setup-java@v6
+        uses: actions/setup-java@v6.3.0
         with:
           distribution: jdkfile
           jdkFile: '${{ runner.temp }}/java_package.tar.gz'
           java-version: 8.0.0
           architecture: x64
           cache: sbt
-      - uses: sbt/setup-sbt@v1
+      - uses: sbt/setup-sbt@v1.6.1
       - name: Validate
         run: sbt validateJdkPackagerTravis
       - run: |
@@ -149,12 +150,12 @@ jobs:
     needs:
       - validate
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-java@v6
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-java@v6.3.0
         with:
           distribution: temurin
           java-version: 17
-      - uses: sbt/setup-sbt@v1
+      - uses: sbt/setup-sbt@v1.6.1
       - run: |
           projects=("test-project-docker" "test-project-simple" "test-project-windows" "integration-tests-ansible/test-project-play-rpm")
           for p in "${projects[@]}"; do
